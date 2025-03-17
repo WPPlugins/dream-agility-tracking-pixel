@@ -2,7 +2,7 @@
 /*
 Plugin Name: Dream Agility Tracking Pixel
 Description: A plugin to add the Dream Agility tracking pixel to your WordPress site.
-Version: 1.0.10
+Version: 1.0.11
 Author: Dream Agility
 */
 
@@ -139,8 +139,10 @@ function dreamagility_font_color_callback() {
 // Display widget callback
 function dreamagility_display_widget_callback() {
     $options = get_option('dreamagility_settings');
-    $checked = isset($options['display_widget']) ? $options['display_widget'] === 'yes' : true;
-    echo '<input type="checkbox" name="dreamagility_settings[display_widget]" value="yes" ' . ($checked ? 'checked' : '') . '> Display Widget';
+    $value = $options['display_widget'] ?? 'yes'; // Default to 'yes'
+    // Hidden field ensures a value is always submitted.
+    echo '<input type="hidden" name="dreamagility_settings[display_widget]" value="no">';
+    echo '<input type="checkbox" name="dreamagility_settings[display_widget]" value="yes" ' . checked( $value, 'yes', false ) . '> Display Widget';
 }
 
 // Label callback

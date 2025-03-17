@@ -2,7 +2,7 @@
 /*
 Plugin Name: Dream Agility Tracking Pixel
 Description: A plugin to add the Dream Agility tracking pixel to your WordPress site.
-Version: 1.0.10
+Version: 1.0.11
 Author: Dream Agility
 */
 
