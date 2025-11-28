@@ -2,7 +2,7 @@
 Contributors: dreamagility
 Donate link: https://dreamagility.com
 Tags: Dream Agility, Tracking Pixel, Tracking, Pixel, Conversion, Conversions
-Tested up to: 6.6
+Tested up to: 6.8
 Requires at least: 5.3.2
 Requires PHP: 5.6.2
 Stable tag: trunk
