@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 function dreamagility_enqueue_scripts() {
     // Get plugin settings
     $options = get_option('dreamagility_settings');

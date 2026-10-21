@@ -5,7 +5,7 @@ Tags: Dream Agility, Tracking Pixel, Tracking, Pixel, Conversion, Conversions
 Tested up to: 7.1
 Requires at least: 5.3.2
 Requires PHP: 7.0
-Stable tag: 1.0.15
+Stable tag: 1.0.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,6 +92,9 @@ Data sent to the external service:
 
 === Changelog ===
 
+= 1.0.16 =
+* Prevent direct execution of plugin include files outside WordPress.
+
 = 1.0.15 =
 * Added separate stable and beta release versions so tested beta changes can be promoted directly to stable.
 * Publish beta packages automatically when the Beta branch is updated, preserving the public stable release and explicit installation opt-in.
@@ -104,6 +107,9 @@ Data sent to the external service:
 *Release
 
 === Upgrade Notice ===
+
+= 1.0.16 =
+Adds direct-access guards to plugin include files. PHP runtime security updates must still be applied by your hosting provider.
 
 = 1.0.15 =
 Adds separate opt-in beta plugin installations and a return-to-stable action. The existing script preference is retained.
