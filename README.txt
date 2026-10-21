@@ -4,8 +4,8 @@ Donate link: https://dreamagility.com
 Tags: Dream Agility, Tracking Pixel, Tracking, Pixel, Conversion, Conversions
 Tested up to: 7.1
 Requires at least: 5.3.2
-Requires PHP: 5.6.2
-Stable tag: 1.0.13
+Requires PHP: 7.0
+Stable tag: 1.0.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,14 @@ Privacy Policy: See the Privacy Policy section
 *NOTE: This plugin connects to Dream Agility servers in order to validate the license you enter against our system and to generate the reference code and register it in our system*
 
 This plugin integrates the Dream Agility Tracking Pixel into your WordPress site. Allowing you to track conversions across your site. The widget that this plugin provides generates a unique reference number based on your license key for each visitor to your site and tracks this unique number. When a customer calls to make a purchase they must quote the reference number displayed so that the conversion can be linked with the tracking pixel.
+
+=== Beta Plugin Versions ===
+
+Use Beta Tracking Script (previously Enable Beta Features) selects the external beta tracking script only. Install Beta Version is a separate action under Settings > Dream Agility; installing plugin code does not change the script preference. Existing beta-script users are not automatically opted into beta plugin updates.
+
+On a single-site installation running WordPress 6.3 or newer, an administrator can explicitly install the beta plugin published on WordPress.org, then install later beta updates manually. Return to stable reinstalls the public stable plugin and leaves the beta plugin channel, preserving settings and the script choice. Beta-only features may become unavailable. Both releases must include the version switcher. Multisite and servers requiring interactive FTP/SSH credentials should use administrator-managed manual installations instead.
+
+Release checks read public metadata from api.wordpress.org and plugins.svn.wordpress.org. Plugin ZIPs come only from downloads.wordpress.org. No license keys, booking data or site URLs are sent by these checks. Release information is cached for five minutes; Check for releases refreshes it. A newly published beta ZIP may take time to become available; a version mismatch stops installation before replacing files. Beta plugin automatic updates are disabled; normal stable updates retain the site's policy.
 
 === Installation ===
 
@@ -84,10 +92,21 @@ Data sent to the external service:
 
 === Changelog ===
 
+= 1.0.15 =
+* Added separate stable and beta release versions so tested beta changes can be promoted directly to stable.
+* Publish beta packages automatically when the Beta branch is updated, preserving the public stable release and explicit installation opt-in.
+* Added explicit opt-in installation of WordPress.org-hosted beta plugin releases and a return-to-stable action.
+* Renamed Enable Beta Features to Use Beta Tracking Script and kept it independent of plugin version switching.
+* Added compatibility and package-version checks; retained settings when switching versions.
+* Corrected the minimum PHP requirement to 7.0.
+
 = 1.0 =
 *Release
 
 === Upgrade Notice ===
+
+= 1.0.15 =
+Adds separate opt-in beta plugin installations and a return-to-stable action. The existing script preference is retained.
 
 = 1.0 =
 First Release of the Dream Agility - Tracking Pixel Plugin

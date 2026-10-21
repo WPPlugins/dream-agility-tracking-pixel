@@ -2,8 +2,10 @@
 /*
 Plugin Name: Dream Agility Tracking Pixel
 Description: A plugin to add the Dream Agility tracking pixel to your WordPress site.
-Version: 1.0.13
+Version: 1.0.15
 Author: Dream Agility
+Requires at least: 5.3.2
+Requires PHP: 7.0
 */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -13,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Include the main class and scripts
 require_once plugin_dir_path( __FILE__ ) . 'includes/dreamagility-tracking-pixel-class.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/dreamagility-tracking-pixel-scripts.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/dreamagility-beta-channel.php';
 
 // Register settings
 function dreamagility_register_settings() {
@@ -91,7 +94,7 @@ function dreamagility_register_settings() {
 
     add_settings_field(
         'enable_beta',
-        'Enable Beta Features',
+        'Use Beta Tracking Script',
         'dreamagility_enable_beta_callback',
         'dreamagility',
         'dreamagility_settings_section'
@@ -289,7 +292,8 @@ function dreamagility_label_callback() {
 function dreamagility_enable_beta_callback() {
     $options = get_option('dreamagility_settings');
     $checked = isset($options['enable_beta']) && $options['enable_beta'] ? 'checked' : '';
-    echo '<input type="checkbox" name="dreamagility_settings[enable_beta]" value="1" ' . $checked . '> Enable Beta Features';
+    echo '<input type="checkbox" name="dreamagility_settings[enable_beta]" value="1" ' . $checked . '> Use Beta Tracking Script';
+    echo '<p class="description">Changes the external tracking script only. Install beta plugin code separately under Plugin versions below.</p>';
 }
 
 // Add settings page to menu
@@ -316,6 +320,7 @@ function dreamagility_settings_page_html() {
             submit_button('Save Settings');
             ?>
         </form>
+        <?php do_action( 'dreamagility_after_settings_form' ); ?>
     </div>
     <?php
 }
