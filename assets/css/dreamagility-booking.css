@@ -1,0 +1,25 @@
+/* Original booking form styles, limited to configured Dream Agility forms. */
+.dreamagility-booking-form .forminator-radio {
+    color: #fff !important;
+}
+
+.dreamagility-booking-form .forminator-input-with-icon {
+    display: flex;
+    align-items: center;
+}
+
+.dreamagility-booking-form .forminator-icon-calendar {
+    margin: 0;
+    padding: 0;
+}
+
+.dreamagility-booking-form .disabled-field .select2-container--disabled {
+    background-color: #f0f0f0 !important;
+    color: #888 !important;
+    pointer-events: none !important;
+    opacity: 0.75 !important;
+}
+
+.dreamagility-booking-form .disabled-field .select2-selection__placeholder {
+    color: #888 !important;
+}

@@ -5,7 +5,7 @@ Tags: Dream Agility, Tracking Pixel, Tracking, Pixel, Conversion, Conversions
 Tested up to: 7.1
 Requires at least: 5.3.2
 Requires PHP: 7.0
-Stable tag: 1.0.17
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,8 @@ Privacy Policy: See the Privacy Policy section
 *NOTE: This plugin connects to Dream Agility servers in order to validate the license you enter against our system and to generate the reference code and register it in our system*
 
 This plugin integrates the Dream Agility Tracking Pixel into your WordPress site. Allowing you to track conversions across your site. The widget that this plugin provides generates a unique reference number based on your license key for each visitor to your site and tracks this unique number. When a customer calls to make a purchase they must quote the reference number displayed so that the conversion can be linked with the tracking pixel.
+
+Optional booking integration: if you take bookings with a Forminator form, the plugin can fill the form's class, date and time options and send completed bookings to Dream Agility. It is off by default. To turn it on, go to Settings > Dream Agility, tick "Enable Booking" to reveal the Booking form configuration subsection, choose SSA V1 (CSV timetable, the default) or SSA V2 (booking API with location support), enter the form's ID (the number in its shortcode), and follow the displayed class guide. Add da-booking-class, da-booking-date, da-booking-time, da-booking-name and da-booking-email to the corresponding Forminator fields under Styling > Additional CSS Classes. Phone, reference code, enquiry message and SSA V2 location classes are also listed in the guide. SSA V2 accounts configured for multiple locations need a single-select dropdown with da-booking-location; single-location accounts select the location automatically. For tracking, da-tp-1 belongs on the name field; da-tp-2 belongs on either email OR phone, exactly one, never both. Save the form after adding classes. Previous field-ID settings are no longer used. Each visitor's selections stay within their form; saved Forminator options are never rewritten. The plugin includes the booking form styling and forwards additional Forminator fields in the booking payload.
 
 === Beta Plugin Versions ===
 
@@ -61,13 +63,15 @@ Your data will be utilised and stored in accordance with the contract you have w
 
 Over writing section 3 of the Master Terms: The only personal/sensitive data we will gather from the tracking pixel is the email address, unless we’re expressly asked in writing by the Client to collect any other data.
 
+If the optional booking integration is enabled, the details a visitor enters in a Forminator form (name, email address, phone number, reference code, message, additional form fields, and the class, date, time and location booked) are also sent to Dream Agility to record the booking or enquiry. Booking requests also include timezone information and, for SSA V1, the booking page URL. See the External Services section.
+
 
 3. Client hereby grants to Dream Agility a non-exclusive, worldwide, royalty free license to link to, store, reproduce, reformat, transmit, display (publicly or privately), perform, provide access to, use, distribute, and to license to third parties Client Data for the purposes of providing the Services and to create, own and use, in any manner, Dream Agility Data.  “Client Data” means all information, data and materials provided directly or indirectly by Client in connection with this Agreement or through access to the Service, including but not limited to data associated with any order or purchase through a Client website or online transactional system, Client’s product list(s), products and pricing data, shipping costs, sales tax information, product specifications, graphics, in-stock/availability information, including all updates thereto, and all other materials needed to perform or which may be used in connection with the Services. “Dream Agility Data” means data which (i) is created by Dream Agility, and (ii) incorporates Client Data without direct or indirect reference to Client, its customers or customer orders.  
 
 
 === External Services ===
 
-There is one external service that is used in this plugin, it is one of our APIs. Below is a detailed explanation of what the API does.
+The tracking pixel uses one of our APIs. Below is a detailed explanation of what the API does. The optional booking integration uses a second service, described after it.
 
 Data sent to the external service:
 -License
@@ -90,7 +94,32 @@ Data sent to the external service:
 		2.2.b. If the item exists then return the reference code contained in the item from our database
 3. Return Reference Number to the plugin
 
+Optional booking integration (only used when "Enable Booking" is ticked):
+
+Data sent to the external service:
+-License
+-The class, date, times, location and timezone being checked
+-When a form is submitted: the name, email address, phone number, reference code, message and additional fields entered, the class, date, time and location booked, and the SSA V1 booking page URL
+
+1. Load booking options
+	1.1. SSA V1 downloads your class timetable from https://client-timetables.s3.eu-west-1.amazonaws.com.
+	1.2. SSA V2 loads locations, license configuration and location-specific events from https://api.dreamagility-coreservices.co.uk/api/booking-manager-v2/public using the license for authentication.
+2. Check availability
+	2.1. SSA V1 sends the chosen class, date, times and timezone to the Dream Agility booking manager (https://api.dreamagility-coreservices.co.uk), which returns available times.
+	2.2. SSA V2 refreshes and checks availability for the chosen event, location, date and timezone using the same API host, which returns available schedules.
+3. Record the booking
+	3.1. After successful Forminator submission, SSA V1 sends the submitted details to the booking or enquiry endpoint. SSA V2 sends bookings with the selected slot, schedule and staff identifiers to /api/booking-manager-v2/public/bookings.
+	3.2. Enquiry-only forms use the SSA V1 enquiry endpoint in either mode.
+
 === Changelog ===
+
+= 1.1.0 =
+* Added an optional Forminator booking integration (off by default) that fills a booking form's class, date and time options from the Dream Agility timetable and sends completed bookings to Dream Agility.
+* Added SSA V1/SSA V2 selection, SSA V2 locations and schedule bookings, additional-field forwarding and scoped booking form styling.
+* Booking options are checked per submission, so the form's saved options are never rewritten and visitors cannot overwrite one another's selections.
+* Replaced field-ID settings with named da-booking-* field classes and a setup guide shown when booking is enabled. Each configured form resolves its own field IDs.
+* Added tracking guidance: da-tp-1 on name and da-tp-2 on exactly one of email or phone, never both.
+* Preserved other Forminator validation errors and isolated booking selections between forms.
 
 = 1.0.16 =
 * Prevent direct execution of plugin include files outside WordPress.
@@ -107,6 +136,9 @@ Data sent to the external service:
 *Release
 
 === Upgrade Notice ===
+
+= 1.1.0 =
+Adds an optional Forminator booking integration (off by default).
 
 = 1.0.16 =
 Adds direct-access guards to plugin include files. PHP runtime security updates must still be applied by your hosting provider.
