@@ -5,7 +5,7 @@ Tags: Dream Agility, Tracking Pixel, Tracking, Pixel, Conversion, Conversions
 Tested up to: 7.1
 Requires at least: 5.3.2
 Requires PHP: 7.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,6 +112,9 @@ Data sent to the external service:
 	3.2. Enquiry-only forms use the SSA V1 enquiry endpoint in either mode.
 
 === Changelog ===
+
+= 1.1.1 =
+* Updated repository development and booking-test tooling to Node.js 26.13.1. The WordPress plugin runtime remains PHP.
 
 = 1.1.0 =
 * Added an optional Forminator booking integration (off by default) that fills a booking form's class, date and time options from the Dream Agility timetable and sends completed bookings to Dream Agility.
