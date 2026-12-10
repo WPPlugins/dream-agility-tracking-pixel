@@ -1,0 +1,20 @@
+.da-check-in {
+    box-sizing: border-box;
+    max-width: 36rem;
+    margin: 2rem auto;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid #dbe4e8;
+    border-radius: 1.25rem;
+    background: #fff;
+    color: #172d3b;
+    text-align: center;
+    font: inherit;
+}
+.da-check-in__mark { width: 4rem; height: 4rem; margin: 0 auto 1.5rem; color: #6b7c87; }
+.da-check-in__mark svg { display: block; width: 100%; height: 100%; }
+.da-check-in--confirmed .da-check-in__mark { color: #08755c; }
+.da-check-in [data-da-check-in-heading] { color: inherit; margin: 0 0 1rem; }
+.da-check-in [data-da-check-in-status] { line-height: 1.65; }
+.da-check-in [data-da-check-in-retry] { padding: .75rem 1.5rem; border: 0; border-radius: .5rem; background: #00627d; color: white; font: inherit; cursor: pointer; }
+.da-check-in [data-da-check-in-retry]:focus-visible { outline: 3px solid #172d3b; outline-offset: 3px; }
+.da-check-in [hidden] { display: none !important; }

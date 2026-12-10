@@ -2,7 +2,7 @@
 /*
 Plugin Name: Dream Agility Tracking Pixel
 Description: A plugin to add the Dream Agility tracking pixel to your WordPress site.
-Version: 1.1.2
+Version: 1.1.3
 Author: Dream Agility
 Requires at least: 5.3.2
 Requires PHP: 7.0
@@ -17,6 +17,8 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/dreamagility-tracking-pixel
 require_once plugin_dir_path( __FILE__ ) . 'includes/dreamagility-tracking-pixel-scripts.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/dreamagility-beta-channel.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/dreamagility-booking.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/dreamagility-check-in.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/dreamagility-website-check-in.php';
 
 // Register settings
 function dreamagility_register_settings() {
@@ -165,7 +167,7 @@ function dreamagility_sanitize_settings($input) {
     // Field IDs are now resolved from the classes saved in each Forminator form.
     unset($input['booking_fields']);
 
-    return $input;
+    return dreamagility_check_in_sanitize_settings($input);
 }
 
 // Settings section callback

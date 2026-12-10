@@ -5,7 +5,7 @@ Tags: Dream Agility, Tracking Pixel, Tracking, Pixel, Conversion, Conversions
 Tested up to: 7.2
 Requires at least: 5.3.2
 Requires PHP: 7.0
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,7 +111,42 @@ Data sent to the external service:
 	3.1. After successful Forminator submission, SSA V1 sends the submitted details to the booking or enquiry endpoint. SSA V2 sends bookings with the selected slot, schedule and staff identifiers to /api/booking-manager-v2/public/bookings.
 	3.2. Enquiry-only forms use the SSA V1 enquiry endpoint in either mode.
 
+SalesSignal shortcodes: use [salessignal] for the visitor form and [salessignal_confirmation] for email confirmation. Existing [dreamagility_check_in] and [dreamagility_check_in_confirmation] shortcodes remain supported aliases.
+
+Optional SalesSignal confirmation (only on a page containing [salessignal_confirmation]):
+
+The email's opaque confirmation token and the current page's tracking reference code are sent to https://api.dreamagility-coreservices.co.uk/api/reception/confirm, or an administrator-configured trusted API origin. The service validates the token and records the matching test-session attendance. No Forminator form is submitted and no family/lead-sheet data is retrieved. The token is held only in page memory and removed from the address bar; the page applies a no-referrer policy. Configure server/CDN logs and analytics to avoid retaining the da_checkin query parameter.
+
+Add the shortcode to a dedicated page's saved content and configure that page URL in SalesSignal settings & families in the Dream Agility platform. Settings > Dream Agility > SalesSignal confirmation allows a trusted staging API origin; HTTPS is required except for local development. Keep the tracking pixel enabled. The page offers retries for temporary failures and tells the visitor when an email link has expired or been replaced. Confirmation is shown only after the API acknowledges the update. SalesSignal remains restricted to Admin test records in the platform.
+
+Confirmation pages automatically receive noindex, nofollow, noarchive response headers and WordPress robots metadata. Pages using the exact [salessignal_confirmation] shortcode or its legacy [dreamagility_check_in_confirmation] alias are excluded from WordPress core sitemaps, front-end search, generated page lists and rendered classic menus. Existing content and global visibility settings are unchanged. Check custom sitemap/search providers, page-builder links, automatic menu additions and upstream caches separately; public email links still need to remain reachable.
+
+Optional SalesSignal website check-in (a page containing [salessignal], or Custom SalesSignal forms enabled):
+
+* Collects a visitor's full name, email, phone number, current Dream Agility reference code, license key and a per-submission UUID, and sends them to the configured SalesSignal API origin at /api/reception/website-check-in to create a walk-in lead. The request uses no browser credentials and sends no referrer. This integration uses the same Dream Agility external service and privacy policy listed above.
+* Save the public page URL as SalesSignal website page URL in the platform's SalesSignal settings & families, then use Download SalesSignal QR (PNG) for printing or Open SalesSignal to display it. The website flow does not send a confirmation email.
+* To adapt an existing form, enable Settings > Dream Agility > SalesSignal website check-in > Custom SalesSignal forms. Add check-in-form to the form or its wrapper, and da-check-in-name, da-check-in-email and da-check-in-phone to one input or field wrapper each. Use one full-name input. This flow handles submission itself, bypassing Forminator submissions, notifications, redirects and ordinary tracking; do not add da-submit, da-tp-* or booking classes.
+* The tracking pixel must be enabled. Both license modes are supported. The plugin waits for the current reference code and replaces the submitted form with a large Checked In! receipt only after the API acknowledges it. The receipt says the details have been passed to reception and does not change attendance records. Temporary failures can retry the identical request; details are not saved in browser storage. Use the platform's manual form for visitors without a device. The separate email-confirmation shortcode is unchanged.
+
 === Changelog ===
+
+= 1.1.3-beta.5 =
+* Replaced accepted website check-in forms with a large Checked In! confirmation, a green checkmark and reception guidance. The accessible confirmation receives focus; errors and retries keep the form available.
+
+= 1.1.3-beta.4 =
+* Added [salessignal] and [salessignal_confirmation] with SalesSignal settings and documentation. Existing shortcode aliases, API routes and saved settings remain supported.
+* Preserved confirmation-page search and indexing protections for both shortcode names; visitor pages keep natural check-in and email-confirmation wording.
+
+= 1.1.3-beta.3 =
+* Added static QR website check-in through [dreamagility_check_in] or marked custom forms, including contact details, current reference matching, and retry-safe walk-in lead submission.
+
+= 1.1.3-beta.2 =
+* Added automatic search-indexing and discovery exclusions for dedicated reception confirmation pages without requiring an SEO plugin.
+* Preserved direct email access, normal site content, administrator searches and sitewide settings.
+
+= 1.1.3-beta.1 =
+* Added an optional reception email-confirmation shortcode with current-page refcode lookup, safe token handling, retry guidance, and a configurable trusted API origin.
+* Kept confirmation separate from Forminator lead submission and automatic e-ticket delivery.
 
 = 1.1.2 =
 * Confirmed compatibility with WordPress 7.2.
